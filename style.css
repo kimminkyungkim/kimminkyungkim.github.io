@@ -23,7 +23,7 @@ body {
   background: #fff;
   color: #000;
   font-family: 'TiredOfCourier', 'Courier New', monospace;
-  font-size: 8pt;
+  font-size: 9pt;
   line-height: 1.1;
 }
 
@@ -39,6 +39,7 @@ a { color: inherit; text-decoration: none; }
   padding: 40px 48px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
 }
 
 .side h1 { line-height: 0; }
@@ -53,7 +54,10 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.02em;
 }
 
-.intro { margin-top: 64px; }
+.intro {
+  margin-top: 64px;
+  line-height: 1.5;   /* 설명 글 줄간격 (여기만 바꾸기) */
+}
 
 nav {
   margin-top: auto;
@@ -120,6 +124,23 @@ main {
 .project .placeholder { aspect-ratio: 3 / 2; background: #f0f0f0; }
 
 /* ===== 폰 / 좁은 화면 ===== */
+/* ===== about 페이지 ===== */
+.about-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 작품 그리드랑 같은 2칸 */
+  gap: 48px;
+}
+.about-list ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.about-list .year {
+  display: block;
+  color: #888;   /* 연도 회색 */
+}
+
 @media (max-width: 800px) {
   body { font-size: 14pt; }
   .side { position: static; width: auto; height: auto; padding: 28px 24px; }
@@ -129,4 +150,5 @@ main {
   .dots { display: none; }
   main { margin-left: 0; padding: 24px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-list { grid-template-columns: 1fr; gap: 16px; }
 }
