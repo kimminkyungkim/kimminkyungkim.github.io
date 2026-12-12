@@ -4,224 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>min kim</title>
-  <style>
-    /* ===== 폰트 불러오기 =====
-       fonts 폴더에 폰트 파일을 넣고, 파일 이름이 아래 url() 안 이름과 같아야 해 */
-    @font-face {
-      font-family: 'Cocogoose';
-      src: local('Cocogoose-Pro-Regular-trial'),
-           url('Cocogoose-Pro-Regular-trial.ttf') format('truetype');
-      font-weight: 100 900;
-    }
-    @font-face {
-      font-family: 'TiredOfCourier';
-      src: local('TiredOfCourier'),
-           url('TiredOfCourier_Plain.woff') format('woff');    
-    }
-
-    /* ===== 색 ===== */
-    :root {
-      --green: rgb(0, 255, 0);
-      --cyan:  rgb(0, 255, 255);
-      --pink:  rgb(255, 0, 255);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      background: #fff;
-      color: #000;
-      font-family: 'TiredOfCourier', 'Courier New', monospace;
-      font-size: 12pt;
-      line-height: 1.1;
-    }
-
-    /* 왼쪽 세로 칸 */
-    .side {
-      min-height: 100vh;
-      width: min(420px, 100%);
-      padding: 40px 48px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    h1 {
-      font-family: 'Cocogoose', sans-serif;
-      font-weight: 400;
-      font-size: 42pt;
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      width: fit-content;
-      cursor: default;
-    }
-
-    .intro {
-      margin-top: 64px;
-      max-width: 22ch;
-    }
-
-    nav {
-      margin-top: auto;          /* 메뉴를 아래쪽으로 밀어줌 */
-      display: flex;
-      flex-direction: column;
-      gap: 40px;
-    }
-
-    a {
-      color: #000;
-      text-decoration: none;
-      width: fit-content;
-    }
-
-    /* 마우스 올리거나 클릭하면 색 바뀜 */
-    .work:hover,  .work.on  { color: var(--green); }
-    .play:hover,  .play.on  { color: var(--cyan);  }
-    .about:hover, .about.on { color: var(--pink);  }
-
-    .contact {
-      margin-top: 120px;
-    }
-    .contact:hover { text-decoration: underline; }
-
-    /* ===== 세로 점선 ===== */
-    .dots {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 480px;          /* 점선 가로 위치 */
-      width: 8px;
-      pointer-events: none;
-    }
-    .dot {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 6px;            /* 점 크기 */
-      height: 6px;
-      border-radius: 50%;
-      background: #0b1f5c;   /* 점 색 */
-      will-change: transform, opacity;
-    }
-
-    /* 폰 화면 */
-    @media (max-width: 600px) {
-      .dots { display: none; }
-      .side { padding: 28px 24px; }
-      h1 { font-size: 48pt; }
-      body { font-size: 14pt; }
-    }
-  </style>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-  <div class="side">
-    <h1>min kim</h1>
-
+  <aside class="side">
+    <h1><a href="/" class="name">min kim</a></h1>
     <p class="intro">A graphic designer based in New York, holding a BFA in Design from the School of Visual Arts.</p>
-
     <nav>
-      <a href="#" class="work">work</a>
+      <a href="/" class="work">work</a>
       <a href="#" class="play">play</a>
       <a href="#" class="about">about</a>
     </nav>
-
-    <!-- ↓ 이메일 주소 바꿔줘 -->
-    <a href="mailto:mnkyungkim@gmail.com" class="contact">contact</a>
-  </div>
+    <a href="mailto:hello@kimminkyung.com" class="contact">contact</a>
+  </aside>
 
   <div class="dots" aria-hidden="true"></div>
 
-  <script>
-    // ===== 세로 점선: 스크롤하면 점들이 아래로 흘러가고, 아래쪽일수록 촘촘해짐 =====
-    (function () {
-      var COUNT = 24;        // 점 개수
-      var SQUEEZE = 2.0;     // 클수록 아래쪽이 더 촘촘해짐
-      var SPEED = 0.0006;    // 스크롤에 따라 움직이는 속도
+  <main>
+    <div class="grid">
+      <a class="thumb" href="/work/01.html"></a>
+      <a class="thumb" href="/work/02.html"></a>
+      <a class="thumb" href="/work/03.html"></a>
+      <a class="thumb" href="/work/04.html"></a>
+      <a class="thumb" href="/work/05.html"></a>
+      <a class="thumb" href="/work/06.html"></a>
+      <a class="thumb" href="/work/07.html"></a>
+      <a class="thumb" href="/work/08.html"></a>
+      <a class="thumb" href="/work/09.html"></a>
+    </div>
+  </main>
 
-      var box = document.querySelector('.dots');
-      var dots = [];
-      for (var i = 0; i < COUNT; i++) {
-        var d = document.createElement('span');
-        d.className = 'dot';
-        box.appendChild(d);
-        dots.push(d);
-      }
-
-      var phase = 0;     // 지금 위치
-      var target = 0;    // 가야 할 위치 (부드럽게 따라감)
-
-      function draw() {
-        var h = box.clientHeight - 12;
-        for (var i = 0; i < COUNT; i++) {
-          var t = (i / COUNT + phase) % 1;
-          if (t < 0) t += 1;
-          var y = h * (1 - Math.pow(1 - t, SQUEEZE)) + 6;
-          // 맨 위·맨 아래에서 살짝 사라졌다 나타나게
-          var fade = Math.min(1, t * 12, (1 - t) * 30);
-          dots[i].style.transform = 'translateY(' + y + 'px)';
-          dots[i].style.opacity = fade;
-        }
-      }
-
-      function loop() {
-        phase += (target - phase) * 0.12;
-        draw();
-        requestAnimationFrame(loop);
-      }
-
-      function move(amount) { target += amount * SPEED; }
-
-      // 마우스 휠 / 트랙패드
-      window.addEventListener('wheel', function (e) { move(e.deltaY); }, { passive: true });
-
-      // 페이지가 실제로 스크롤될 때 (나중에 내용이 길어져도 작동)
-      var lastY = window.scrollY;
-      window.addEventListener('scroll', function () {
-        move(window.scrollY - lastY);
-        lastY = window.scrollY;
-      }, { passive: true });
-
-      // 키보드 화살표
-      window.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown') move(60);
-        if (e.key === 'ArrowUp') move(-60);
-      });
-
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        draw();
-      } else {
-        loop();
-      }
-      window.addEventListener('resize', draw);
-    })();
-
-    // ===== min kim: 마우스 올릴 때마다 랜덤 색 (직전 색이랑은 안 겹치게) =====
-    (function () {
-      var colors = ['rgb(0, 255, 0)', 'rgb(0, 255, 255)', 'rgb(255, 0, 255)'];
-      var title = document.querySelector('h1');
-      var last = -1;
-      title.addEventListener('mouseenter', function () {
-        var n;
-        do { n = Math.floor(Math.random() * colors.length); } while (n === last);
-        last = n;
-        title.style.color = colors[n];
-      });
-      title.addEventListener('mouseleave', function () {
-        title.style.color = '';
-      });
-    })();
-
-    // 클릭한 메뉴는 색이 계속 유지되게
-    document.querySelectorAll('nav a').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelectorAll('nav a').forEach(function (l) { l.classList.remove('on'); });
-        link.classList.add('on');
-      });
-    });
-  </script>
-
+  <script src="/script.js"></script>
 </body>
 </html>
