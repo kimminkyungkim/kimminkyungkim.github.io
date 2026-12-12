@@ -24,7 +24,7 @@ body {
   color: #000;
   font-family: 'TiredOfCourier', 'Courier New', monospace;
   font-size: 8pt;
-  line-height: 2;
+  line-height: 1.1;
 }
 
 a { color: inherit; text-decoration: none; }
