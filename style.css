@@ -23,7 +23,7 @@ body {
   background: #fff;
   color: #000;
   font-family: 'TiredOfCourier', 'Courier New', monospace;
-  font-size: 12pt;
+  font-size: 9pt;
   line-height: 1.1;
 }
 
@@ -60,7 +60,7 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 40px;
+  gap: 50px;
 }
 
 .work:hover,  .work.on  { color: var(--green); }
