@@ -70,26 +70,18 @@ nav {
 .contact { margin-top: 120px; width: fit-content; }
 .contact:hover { text-decoration: underline; }
 
-/* ===== 점선 ===== */
+/* ===== 점선 (고정) ===== */
 .dots {
   position: fixed;
   top: 0;
   bottom: 0;
   left: var(--dots-x);
-  width: 6px;
-  overflow: hidden;
+  width: 5px;
   pointer-events: none;
+  background-image: radial-gradient(circle, #0b1f5c 2.5px, transparent 2.6px);
+  background-size: 5px 32px;   /* 두 번째 숫자 = 점 사이 간격 */
+  background-repeat: repeat-y;
 }
-.dot {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 5px;            /* 점 크기 */
-  height: 5px;
-  border-radius: 50%;
-  background: #0b1f5c;   /* 점 색 */
-}
-
 /* ===== 오른쪽 작품 영역 ===== */
 main {
   margin-left: calc(var(--dots-x) + 100px);
@@ -98,7 +90,7 @@ main {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 48px;
 }
 
