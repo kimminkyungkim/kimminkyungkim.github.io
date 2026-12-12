@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minkyung Kim</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    /* ===== 여기서 폰트·색·크기 바꾸면 돼 ===== */
+    :root {
+      --bg: #ffffff;      /* 배경색 */
+      --text: #111111;    /* 글자색 */
+      --gray: #888888;    /* 보조 글자색 */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+      line-height: 1.5;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 9vw, 7rem);  /* 이름 크기 */
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .intro {
+      margin-top: 24px;
+      max-width: 520px;
+      font-size: 1.1rem;
+    }
+
+    .links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--text);
+    }
+
+    .links a:hover { color: var(--gray); border-color: var(--gray); }
+
+    footer { margin-top: 48px; color: var(--gray); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <main>
+    <h1>Minkyung Kim</h1>
+    <!-- ↓ 자기소개 문장으로 바꿔줘 -->
+    <p class="intro">Graphic designer based in New York.</p>
+  </main>
+
+  <div>
+    <!-- ↓ 링크 주소랑 글자 바꿔줘. 필요 없는 줄은 지우면 돼 -->
+    <ul class="links">
+      <li><a href="mailto:hello@kimminkyung.com">Email</a></li>
+      <li><a href="https://instagram.com/" target="_blank">Instagram</a></li>
+    </ul>
+    <footer>© 2026 Minkyung Kim</footer>
+  </div>
+
+</body>
+</html>
