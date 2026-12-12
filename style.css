@@ -1,0 +1,140 @@
+/* ===== 폰트 ===== */
+@font-face {
+  font-family: 'Cocogoose';
+  src: url('Cocogoose-Pro-Regular-trial.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'TiredOfCourier';
+  src: url('TiredOfCourier_Plain.woff') format('woff');
+}
+
+/* ===== 자주 바꿀 값 ===== */
+:root {
+  --green: rgb(0, 255, 0);
+  --cyan:  rgb(0, 255, 255);
+  --pink:  rgb(255, 0, 255);
+  --side:   420px;   /* 왼쪽 정보 칸 너비 */
+  --dots-x: 450px;   /* 점선 가로 위치 */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: 'TiredOfCourier', 'Courier New', monospace;
+  font-size: 18pt;
+  line-height: 1.1;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ===== 왼쪽 정보 (스크롤해도 고정) ===== */
+.side {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--side);
+  height: 100vh;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.side h1 { line-height: 0; }
+
+/* min kim: 글자 크기만큼만 호버되게 */
+.name {
+  display: inline-block;
+  font-family: 'Cocogoose', sans-serif;
+  font-weight: 400;
+  font-size: 72pt;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+}
+
+.intro { margin-top: 64px; }
+
+nav {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.work:hover,  .work.on  { color: var(--green); }
+.play:hover,  .play.on  { color: var(--cyan);  }
+.about:hover, .about.on { color: var(--pink);  }
+
+.contact { margin-top: 120px; width: fit-content; }
+.contact:hover { text-decoration: underline; }
+
+/* ===== 점선 ===== */
+.dots {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--dots-x);
+  width: 6px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;            /* 점 크기 */
+  height: 5px;
+  border-radius: 50%;
+  background: #0b1f5c;   /* 점 색 */
+}
+
+/* ===== 오른쪽 작품 영역 ===== */
+main {
+  margin-left: calc(var(--dots-x) + 100px);
+  padding: 80px 64px 80px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.thumb {
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: #f0f0f0;   /* 이미지 넣기 전 회색 칸 */
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== 작품 상세 페이지 ===== */
+.project h2 { font-weight: normal; font-size: 18pt; }
+.project p  { margin-top: 16px; max-width: 40ch; }
+.project .images {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.project img { width: 100%; display: block; }
+.project .placeholder { aspect-ratio: 3 / 2; background: #f0f0f0; }
+
+/* ===== 폰 / 좁은 화면 ===== */
+@media (max-width: 800px) {
+  body { font-size: 14pt; }
+  .side { position: static; width: auto; height: auto; padding: 28px 24px; }
+  .name { font-size: 48pt; }
+  nav { margin-top: 48px; }
+  .contact { margin-top: 40px; }
+  .dots { display: none; }
+  main { margin-left: 0; padding: 24px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
