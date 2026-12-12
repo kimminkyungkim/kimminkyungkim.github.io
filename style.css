@@ -71,8 +71,9 @@ nav {
 .play:hover,  .play.on  { color: var(--cyan);  }
 .about:hover, .about.on { color: var(--pink);  }
 
-.contact { margin-top: 120px; width: fit-content; }
-.contact:hover { text-decoration: underline; }
+/* 메뉴(nav) 바로 다음에 오는 링크 = email (class 없어도 적용) */
+nav + a { margin-top: 120px; width: fit-content; }
+nav + a:hover { text-decoration: underline; }
 
 /* ===== 점선 (고정) ===== */
 .dots {
@@ -146,7 +147,7 @@ main {
   .side { position: static; width: auto; height: auto; padding: 28px 24px; }
   .name { font-size: 48pt; }
   nav { margin-top: 48px; }
-  .contact { margin-top: 40px; }
+  nav + a { margin-top: 40px; }
   .dots { display: none; }
   main { margin-left: 0; padding: 24px; }
   .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
